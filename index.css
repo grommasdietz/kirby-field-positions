@@ -1,0 +1,216 @@
+/* One column for each level, as wide as the first column of any other table */
+.k-positions-field .k-table {
+	--positions-level-width: max(
+		var(--table-row-height),
+		calc(var(--table-index-width, 1ch) + 2 * var(--table-cell-padding))
+	);
+	--positions-color-back: var(--table-color-back);
+	--positions-color-hover: var(--table-color-hover);
+}
+.k-positions-field .k-positions-level {
+	width: var(--positions-level-width);
+}
+.k-positions-field .k-positions-options {
+	width: var(--table-row-height);
+}
+
+/* What counts directly into the total looks like the rows of any other table.
+   The rows inside a group and the total only inform, so they have the color
+   of the table header. */
+.k-positions-field tr:is([data-theme~="inside"], [data-theme~="total"]) {
+	--table-color-back: var(--table-color-th-back);
+}
+
+/* The empty cells before a row belong to the groups above it. They continue
+   the cell with the number of that group down to its last row. */
+.k-positions-field tbody .k-positions-indent {
+	padding: 0;
+	background: var(--table-color-back);
+}
+.k-positions-field tbody .k-positions-indent:first-child {
+	--table-color-back: var(--positions-color-back);
+	--table-color-hover: var(--positions-color-hover);
+}
+.k-positions-field tbody td[data-open="true"] {
+	border-block-end-color: transparent;
+}
+
+/* Kirby's own color for the row below the pointer equals the one of the header
+   in light mode. So the rows inside a group go the same step from there. */
+.k-positions-field
+	.k-table:not([aria-disabled="true"])
+	tr[data-theme~="inside"] {
+	--table-color-hover: light-dark(
+		var(--color-gray-150),
+		color-mix(in srgb, var(--table-color-back), black 10%)
+	);
+}
+.k-positions-field tr[data-theme~="total"] {
+	--table-color-hover: var(--table-color-back);
+}
+
+/* The table knows what the pointer is on: a row from its number on, and for a
+   group the empty cells of its rows as well. Those show the handle of the
+   group, not the one of the row next to them. */
+.k-positions-field .k-table tbody tr:hover td {
+	background: var(--table-color-back);
+}
+.k-positions-field .k-table tbody tr td[data-hover="true"] {
+	background: var(--table-color-hover);
+}
+.k-positions-field
+	.k-table
+	tr:has(.k-positions-indent:hover)
+	.k-table-index-column
+	.k-table-index {
+	display: block;
+}
+.k-positions-field
+	.k-table
+	tr:has(.k-positions-indent:hover)
+	.k-table-index-column
+	.k-sort-handle,
+.k-positions-field
+	.k-table
+	tr[data-sortable="true"][data-pointed="true"]
+	.k-table-index-column
+	.k-table-index {
+	display: none;
+}
+.k-positions-field
+	.k-table
+	tr[data-sortable="true"][data-pointed="true"]
+	.k-table-index-column
+	.k-sort-handle {
+	display: flex;
+}
+
+/* The bold amounts add up to the total */
+.k-positions-field
+	tr:is([data-theme~="group"], [data-theme~="total"]):not([data-theme~="vat"])
+	.k-table-column,
+.k-positions-field
+	tr:not([data-theme~="inside"], [data-theme~="vat"])
+	td[data-column-id="amount"] {
+	font-weight: var(--font-semi);
+}
+
+/* Among inputs, a dimmed text is a placeholder. So only the amount steps
+   back there. */
+.k-positions-field tr[data-theme~="inside"] td[data-column-id="amount"],
+.k-positions-field tr[data-theme~="locked"] td,
+.k-positions-field
+	.k-table[aria-disabled="true"]
+	tr[data-theme~="inside"]
+	td {
+	color: var(--color-text-dimmed);
+}
+.k-positions-field tr[data-theme~="total"] td {
+	cursor: default;
+}
+
+/* A narrow table removes most columns in Kirby. Here, they only lose their
+   width, as the name of a group spans them. The VAT goes first. */
+@container (width <= 45rem) {
+	.k-positions-field .k-table [data-column-id="vat"] {
+		width: 0 !important;
+		padding: 0;
+		border-inline: 0;
+		visibility: hidden;
+	}
+}
+@container (width <= 40rem) {
+	.k-positions-field .k-table .k-table-column:not([data-mobile="true"]) {
+		display: table-cell;
+		width: 0 !important;
+		padding: 0;
+		border-inline: 0;
+		visibility: hidden;
+	}
+	.k-positions-field .k-positions-column:not([data-mobile="true"]) {
+		width: 0 !important;
+	}
+}
+
+/* The handle and the outline of a dragged row stay below the header */
+.k-positions-field thead th {
+	z-index: 2;
+}
+
+/* The outline of a dragged row goes around its whole block, from its handle on */
+.k-positions-field .k-table-row-ghost {
+	position: relative;
+	outline: 0;
+}
+.k-positions-field .k-table-row-ghost td:first-child::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: calc(var(--level) * var(--positions-level-width)) 0;
+	z-index: 1;
+	height: var(--block-height);
+	outline: var(--outline);
+	border-radius: var(--rounded);
+	pointer-events: none;
+}
+
+/* A value that the line does not have itself, like a placeholder */
+.k-positions-inherited {
+	color: var(--input-color-placeholder);
+}
+
+/* The page of the line has unsaved changes */
+.k-positions-field tr[data-theme~="changes"] .k-table-index-column {
+	box-shadow: inset 2px 0 var(--color-orange-500);
+}
+
+/* Cells with an input look like the other ones until they are used */
+.k-positions-input {
+	--input-rounded: 0;
+	position: relative;
+	height: var(--table-row-height);
+}
+.k-positions-input > * {
+	width: 100%;
+	height: 100%;
+	padding: 0 var(--table-cell-padding);
+	font-weight: inherit;
+	line-height: var(--table-row-height);
+	text-align: inherit;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.k-positions-input > input::placeholder {
+	font-weight: inherit;
+}
+.k-positions-input:hover {
+	background: var(--table-color-hover);
+}
+.k-positions-input:focus-within {
+	outline: var(--outline);
+	outline-offset: -2px;
+}
+/* on one line with the text of the other cells */
+.k-positions-input > input {
+	padding-bottom: 1px;
+}
+/* without spin buttons */
+.k-positions-input .k-number-input {
+	appearance: textfield;
+}
+.k-positions-input .k-number-input::-webkit-inner-spin-button {
+	display: none;
+}
+
+/* A number is formatted until it is edited */
+.k-positions-input > span[aria-hidden] {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.k-positions-input:focus-within > span[aria-hidden] {
+	display: none;
+}
+.k-positions-input[data-formatted="true"] > input:not(:focus) {
+	color: transparent;
+}

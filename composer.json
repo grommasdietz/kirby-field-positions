@@ -1,0 +1,25 @@
+{
+    "name": "grommasdietz/custom-positions",
+    "description": "Tables of positions and parts with prices, picked from pages",
+    "type": "kirby-plugin",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Grommas Dietz",
+            "email": "info@grommas-dietz.com",
+            "homepage": "https://grommas-dietz.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "GrommasDietz\\Positions\\": "src/"
+        }
+    },
+    "require": {
+        "getkirby/composer-installer": "^1.2"
+    },
+    "conflict": {
+        "getkirby/cms": "<6.0.1 || >=7.0"
+    }
+}
