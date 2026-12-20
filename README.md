@@ -1,24 +1,32 @@
-# Positions
+# Kirby Positions
 
 Fields for tables of prices, quantities and amounts. Two of them can pick their rows from pages, such as the products of a catalogue:
 
-| Field       | For                                   | Rows                                                       |
-| ----------- | ------------------------------------- | ---------------------------------------------------------- |
+| Field       | For                                    | Rows                                                       |
+| ----------- | -------------------------------------- | ---------------------------------------------------------- |
 | `positions` | The lines of a document, e.g. an offer | Refer to pages or stand alone, also in groups of their own |
-| `parts`     | A group of pages, e.g. a package      | Refer to pages                                             |
+| `parts`     | A group of pages, e.g. a package       | Refer to pages                                             |
 
 Both tables work the same way. A row shows the values of its page until it has its own, and they can be edited in the table. The field `price` is a `number` field that knows the [rate](#rates) for its unit, the field `vat` a `select` field for the rate of the [VAT](#vat).
-
-## Classification
-
-- Scope: `project-specific (custom)`
-- Mode: `opt-in`
 
 ## Requirements
 
 - Kirby 6.0.1 or later, below 7. Checked against Kirby 6.0.2
-- [custom-picker](../custom-picker/README.md) for the dialog that picks pages
-- [custom-open](../custom-open/README.md) for the `open` option
+- PHP 8.3 or later
+- [kirby-picker](https://github.com/grommasdietz/kirby-picker#readme) for the dialog that picks pages
+- [kirby-open](https://github.com/grommasdietz/kirby-open#readme) for the `open` option
+
+## Installation
+
+The repositories are private for now, and Kirby Positions needs other plugins of them. Add all of them to the `composer.json` of the site and require them:
+
+```bash
+for name in kirby-positions kirby-open kirby-picker; do
+  composer config "repositories.$name" vcs "https://github.com/grommasdietz/$name"
+done
+
+composer require grommasdietz/kirby-positions:dev-main grommasdietz/kirby-open:dev-main grommasdietz/kirby-picker:dev-main
+```
 
 ---
 
@@ -81,18 +89,18 @@ positions:
 
 The field takes the options of Kirby's `structure` field, and these:
 
-| Option     | Value                                                                                | Default         |
-| ---------- | ------------------------------------------------------------------------------------ | --------------- |
-| `query`    | The pages to pick from. Only listed pages are offered, on every level                |                 |
-| `lines`    | Query on the picked page for the pages or [lines](#in-php) that become rows          | The picked page |
-| `source`   | Name of the field that stores where a row comes from. Define it as `hidden`          | `source`        |
-| `rates`    | Query for the [rates](#rates), prices by unit for rows without one                   |                 |
-| `vat`      | Query for the rates of the [VAT](#vat)                                               |                 |
-| `vatField` | Name of a `toggle` field in the same form. There is only VAT while it is on          |                 |
-| `fixed`    | Query that returns `true` once the rows no longer [follow](#values) their pages      |                 |
-| `info`     | Info text for the pages in the dialog                                                |                 |
-| `currency` | Currency of prices and amounts, an ISO 4217 code or a template                       | `EUR`           |
-| `open`, `drawer` | Where the page of a row opens, as in [custom-open](../custom-open/README.md)   | `view`          |
+| Option           | Value                                                                                                | Default         |
+| ---------------- | ---------------------------------------------------------------------------------------------------- | --------------- |
+| `query`          | The pages to pick from. Only listed pages are offered, on every level                                |                 |
+| `lines`          | Query on the picked page for the pages or [lines](#in-php) that become rows                          | The picked page |
+| `source`         | Name of the field that stores where a row comes from. Define it as `hidden`                          | `source`        |
+| `rates`          | Query for the [rates](#rates), prices by unit for rows without one                                   |                 |
+| `vat`            | Query for the rates of the [VAT](#vat)                                                               |                 |
+| `vatField`       | Name of a `toggle` field in the same form. There is only VAT while it is on                          |                 |
+| `fixed`          | Query that returns `true` once the rows no longer [follow](#values) their pages                      |                 |
+| `info`           | Info text for the pages in the dialog                                                                |                 |
+| `currency`       | Currency of prices and amounts, an ISO 4217 code or a template                                       | `EUR`           |
+| `open`, `drawer` | Where the page of a row opens, as in [kirby-open](https://github.com/grommasdietz/kirby-open#readme) | `view`          |
 
 ### Editing in the table
 
@@ -106,14 +114,14 @@ An empty `select` shows the value of the page in gray. Its list has “—” fo
 
 The menu of a row has these actions:
 
-| Action                      | For                                                                   |
-| --------------------------- | --------------------------------------------------------------------- |
-| Add, Select                 | Groups. Puts a new row or the rows of pages at their end              |
-| Insert before, Insert after | All rows. Picks pages for this place, on the same level               |
-| Edit                        | All rows. Opens the values of the row in a dialog                     |
-| Open                        | Rows with a page. Opens the page itself, where `open` says            |
-| Duplicate                   | All rows. The copy comes right after the row, a group with its rows   |
-| Remove                      | All rows. A group goes with its rows                                  |
+| Action                      | For                                                                 |
+| --------------------------- | ------------------------------------------------------------------- |
+| Add, Select                 | Groups. Puts a new row or the rows of pages at their end            |
+| Insert before, Insert after | All rows. Picks pages for this place, on the same level             |
+| Edit                        | All rows. Opens the values of the row in a dialog                   |
+| Open                        | Rows with a page. Opens the page itself, where `open` says          |
+| Duplicate                   | All rows. The copy comes right after the row, a group with its rows |
+| Remove                      | All rows. A group goes with its rows                                |
 
 “Edit” and “Open” can show the same fields, so they look different: the dialog belongs to the open document, the drawer to the page. A change in the drawer reaches all rows that [follow](#values) the page.
 
@@ -190,11 +198,11 @@ The rate itself is not stored, so a changed rate reaches all rows without a pric
 
 `vat` is a query for the rates in percent, as one number or a list:
 
-| The query returns      | The table                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| Nothing, `[]` or `0`   | Has no VAT. The column and the field `vat` are hidden, the total is the sum  |
-| `19`                   | Uses 19 % for every row. Editors can choose 0 %                              |
-| `[19, 7]`              | Uses 19 % for every row. Editors can choose 7 % or 0 %                       |
+| The query returns    | The table                                                                   |
+| -------------------- | --------------------------------------------------------------------------- |
+| Nothing, `[]` or `0` | Has no VAT. The column and the field `vat` are hidden, the total is the sum |
+| `19`                 | Uses 19 % for every row. Editors can choose 0 %                             |
+| `[19, 7]`            | Uses 19 % for every row. Editors can choose 7 % or 0 %                      |
 
 The first rate is the usual one. A row only stores another one, the table shows the usual one in gray. As with all values, a row follows its page first, e.g. a book with 7 %. To start without VAT and choose it for single rows, begin the list with 0, e.g. `[0, 19]`.
 
@@ -245,10 +253,10 @@ parts:
 
 It takes the options of `positions`, and these:
 
-| Option           | Value                                                                         |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `pages`          | Query for the pages that are always part of the group, such as its subpages   |
-| `create`         | Blueprint or list of blueprints for new subpages                              |
+| Option   | Value                                                                       |
+| -------- | --------------------------------------------------------------------------- |
+| `pages`  | Query for the pages that are always part of the group, such as its subpages |
+| `create` | Blueprint or list of blueprints for new subpages                            |
 
 - With `create`, the button “Add” creates a subpage in Kirby's dialog and opens it
 - Editors pick further pages from `query`, on every level. The dialog leaves out the page of the field itself
@@ -318,7 +326,7 @@ The `lines` query of both fields can return pages or a list of `Line`. With `$li
 - A row opens in Kirby's `k-form-dialog` with the fields of the structure drawer. The dialog has no state for a read-only form, so the fields are disabled one by one
 - `k-positions-table` extends `k-table` with a template of its own, as Kirby's table has only one column for the numbers and cannot join cells. It has one such column for each level. The name of a row spans those that it does not need. Kirby only drags one row, so the other rows of its group follow with each step. Meanwhile, the table keeps its height, as Safari would scroll up without it. After that, the rows go back to where Vue has put them, and Vue sorts them. The place of a row decides which levels it can have. The table also keeps the row below the pointer, as CSS alone cannot find the cells that belong to a group
 - `k-parts-field` extends `k-positions-field` and adds the pages without a row and the locked lines of groups to the table, never to the value
-- The event `model.changes` of [custom-model-drawer](../custom-model-drawer/README.md) marks rows whose page has unsaved changes
+- The event `model.changes` of [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme) marks rows whose page has unsaved changes
 - `k-price-field` shows the rate as its placeholder
 - The table calculates amounts and VAT while the editor types. `Line::round()` uses the same rule, so that both show the same cents
 - `k-positions-select-input` extends `k-select-input` and keeps its placeholder out of the list. The dialog uses it through `k-positions-select-field` and `k-vat-field`
@@ -328,7 +336,7 @@ The `lines` query of both fields can return pages or a list of `Line`. With `$li
 
 ## Tests
 
-`composer verify:positions` runs [tests/positions.php](tests/positions.php), which is part of `composer verify`. It creates a temporary site and checks the picked rows, their values, groups, amounts, rates, changed and deleted pages, fixed rows, the VAT, the parts of a group, the API and permissions.
+`composer test:checks` runs [tests/positions.php](tests/positions.php), which is part of `composer verify`. It creates a temporary site and checks the picked rows, their values, groups, amounts, rates, changed and deleted pages, fixed rows, the VAT, the parts of a group, the API and permissions.
 
 ---
 
@@ -349,4 +357,4 @@ The `lines` query of both fields can return pages or a list of `Line`. With `$li
 
 ## License
 
-[GD Proprietary License](LICENSE.md) © 2026 Grommas Dietz
+[GD Commercial Plugin License](LICENSE.md) © 2026 Grommas Dietz

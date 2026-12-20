@@ -6,17 +6,31 @@ use GrommasDietz\Positions\Field\PriceField;
 use GrommasDietz\Positions\Field\VatField;
 use Kirby\Cms\App;
 
-load([
-    'GrommasDietz\\Positions\\Field\\PartsField'     => 'src/Field/PartsField.php',
-    'GrommasDietz\\Positions\\Field\\PositionsField' => 'src/Field/PositionsField.php',
-    'GrommasDietz\\Positions\\Field\\PriceField'     => 'src/Field/PriceField.php',
-    'GrommasDietz\\Positions\\Field\\VatField'       => 'src/Field/VatField.php',
-    'GrommasDietz\\Positions\\Line'                  => 'src/Line.php',
-    'GrommasDietz\\Positions\\Parts'                 => 'src/Parts.php',
-    'GrommasDietz\\Positions\\Positions'             => 'src/Positions.php',
-    'GrommasDietz\\Positions\\Rates'                 => 'src/Rates.php',
-    'GrommasDietz\\Positions\\Vat'                   => 'src/Vat.php',
-], __DIR__);
+// Composer installations and the development playground already autoload the plugin and
+// its dependencies. Only a manual installation loads the plugin's own vendor folder, so the development
+// packages of a checkout never replace the site's.
+if (!class_exists(\GrommasDietz\Positions\Field\PartsField::class)) {
+    $autoload = __DIR__ . '/vendor/autoload.php';
+
+    if (is_file($autoload)) {
+        require_once $autoload;
+    } else {
+        spl_autoload_register(static function (string $class): void {
+            $prefix = 'GrommasDietz\\Positions\\';
+
+            if (!str_starts_with($class, $prefix)) {
+                return;
+            }
+
+            $relative = substr($class, strlen($prefix));
+            $file = __DIR__ . '/lib/' . str_replace('\\', '/', $relative) . '.php';
+
+            if (is_file($file)) {
+                require_once $file;
+            }
+        });
+    }
+}
 
 App::plugin(
     name: 'grommasdietz/positions',

@@ -11,9 +11,9 @@ use Kirby\Exception\InvalidArgumentException;
 use Kirby\Filesystem\Dir;
 use Kirby\Form\Form;
 
-// Runs the field with the plugins of the site
-$base = dirname(__DIR__, 4);
-require $base . '/vendor/autoload.php';
+// Runs the field with the plugins it is installed with for development
+require dirname(__DIR__) . '/vendor/autoload.php';
+$plugins = require __DIR__ . '/Support/plugins.php';
 $root = sys_get_temp_dir() . '/positions-' . bin2hex(random_bytes(6));
 
 $check = static function (bool $condition, string $message): void {
@@ -39,9 +39,9 @@ class PositionsTestQuote extends Page
 }
 
 // a fresh app for each request
-$boot = static function (string $user = 'admin', array $query = [], mixed $vat = null) use ($base, $root): App {
+$boot = static function (string $user = 'admin', array $query = [], mixed $vat = null) use ($plugins, $root): App {
     $app = new App([
-        'roots' => ['index' => $root, 'plugins' => $base . '/site/plugins', 'runtime' => $root . '/runtime'],
+        'roots' => ['index' => $root, 'plugins' => $plugins, 'runtime' => $root . '/runtime'],
         'options' => ['api' => ['allowImpersonation' => true], 'rates' => ['hour' => 80, 'day' => 500], 'vat' => $vat],
         'pageModels' => ['quote' => PositionsTestQuote::class, 'ware' => PositionsTestItem::class],
         'blueprints' => [
