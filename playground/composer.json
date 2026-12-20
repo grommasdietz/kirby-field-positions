@@ -23,11 +23,5 @@
     "psr-4": {
       "GrommasDietz\\Positions\\": "../lib/"
     }
-  },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/grommasdietz/kirby-blueprint-open"
-    }
-  ]
+  }
 }
