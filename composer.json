@@ -3,7 +3,7 @@
     "description": "Tables of positions and parts with prices, picked from pages",
     "version": "1.0.0",
     "type": "kirby-plugin",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Grommas Dietz",
