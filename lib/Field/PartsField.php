@@ -3,8 +3,8 @@
 namespace GrommasDietz\Positions\Field;
 
 use GrommasDietz\Open\Dialog\PageCreateDialogController;
-use GrommasDietz\Picker\Dialog\PagePickerDialogController;
 use GrommasDietz\Positions\Line;
+use GrommasDietz\Positions\Dialog\PagePickerDialogController;
 use GrommasDietz\Positions\Parts;
 use Kirby\Cms\Page;
 use Kirby\Form\Interface\ProvidesAcceptedPageBlueprints;
@@ -47,10 +47,11 @@ class PartsField extends PositionsField implements ProvidesAcceptedPageBlueprint
 
         return [
             'picker' => fn () => new PagePickerDialogController(
-                model:  $model,
-                except: $model instanceof Page ? $model : null,
-                info:   $this->info,
-                query:  $this->query,
+                except:   $model instanceof Page ? $model : null,
+                model:    $model,
+                info:     $this->info,
+                query:    $this->query,
+                subpages: $this->subpages,
             ),
             'create' => fn () => new PageCreateDialogController(
                 parent:     $model instanceof Page ? $model : null,

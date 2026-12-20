@@ -4,8 +4,7 @@
   "require": {
     "getkirby/cms": "^6.0",
     "getkirby/composer-installer": "^1.2",
-    "grommasdietz/kirby-open": "dev-main",
-    "grommasdietz/kirby-picker": "dev-main",
+    "grommasdietz/kirby-blueprint-open": "^1.0",
     "php": "^8.3"
   },
   "config": {
@@ -28,11 +27,7 @@
   "repositories": [
     {
       "type": "vcs",
-      "url": "https://github.com/grommasdietz/kirby-open"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/grommasdietz/kirby-picker"
+      "url": "https://github.com/grommasdietz/kirby-blueprint-open"
     }
   ]
 }

@@ -3,7 +3,6 @@
 namespace GrommasDietz\Positions\Field;
 
 use GrommasDietz\Open\Field\OpensModels;
-use GrommasDietz\Picker\Dialog\PagePickerDialogController;
 use GrommasDietz\Positions\Line;
 use GrommasDietz\Positions\Rates;
 use GrommasDietz\Positions\Vat;
@@ -11,6 +10,7 @@ use Kirby\Cms\Language;
 use Kirby\Cms\Page;
 use Kirby\Data\Yaml;
 use Kirby\Form\Field\StructureField;
+use Kirby\Panel\Controller\Dialog\PagePickerDialogController;
 use Kirby\Reflection\Attributes\Prop;
 use Kirby\Toolkit\Str;
 
@@ -55,6 +55,13 @@ class PositionsField extends StructureField
      */
     #[Prop(export: false)]
     protected string|null $query = null;
+
+    /**
+     * Whether the picker can open the subpages of a page, as in
+     * Kirby's `pages` field
+     */
+    #[Prop(export: false)]
+    protected bool $subpages = true;
 
     /**
      * Query for the prices by unit of positions without one
@@ -102,7 +109,7 @@ class PositionsField extends StructureField
             ...parent::columns(),
             'amount' => [
                 'align'  => 'right',
-                'label'  => $this->i18n('grommasdietz.positions.amount'),
+                'label'  => $this->i18n('grommasdietz.field-positions.amount'),
                 'mobile' => true,
                 'width'  => '15ch',
             ],
@@ -118,9 +125,10 @@ class PositionsField extends StructureField
     {
         return [
             'picker' => fn () => new PagePickerDialogController(
-                model: $this->model(),
-                info:  $this->info,
-                query: $this->query,
+                model:    $this->model(),
+                info:     $this->info,
+                query:    $this->query,
+                subpages: $this->subpages,
             ),
         ];
     }
