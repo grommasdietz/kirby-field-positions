@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'grommasdietz.positions.amount' => 'Amount',
-    'grommasdietz.positions.group' => 'Group',
-    'grommasdietz.positions.group.add' => 'Add group',
-    'grommasdietz.positions.gross' => 'Total including VAT',
-    'grommasdietz.positions.net' => 'Net total',
-    'grommasdietz.positions.remove.group' => 'Remove “{name}” with all positions inside?',
-    'grommasdietz.positions.total' => 'Total',
-    'grommasdietz.positions.vat' => 'VAT {rate}',
+    'grommasdietz.field-positions.amount' => 'Amount',
+    'grommasdietz.field-positions.group' => 'Group',
+    'grommasdietz.field-positions.group.add' => 'Add group',
+    'grommasdietz.field-positions.gross' => 'Total including VAT',
+    'grommasdietz.field-positions.net' => 'Net total',
+    'grommasdietz.field-positions.remove.group' => 'Remove “{name}” with all positions inside?',
+    'grommasdietz.field-positions.total' => 'Total',
+    'grommasdietz.field-positions.vat' => 'VAT {rate}',
 ];

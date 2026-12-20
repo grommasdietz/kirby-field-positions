@@ -1,12 +1,13 @@
 # Third-party notices
 
-Kirby Positions uses the following third-party dependencies:
+Kirby Field Positions uses the following third-party dependencies:
 
 ---
 
 ## PHP dependencies (Composer)
 
 - getkirby/composer-installer — MIT — https://getkirby.com
+- grommasdietz/kirby-blueprint-open — MIT
 
 ## Manually curated notices
 

@@ -102,8 +102,8 @@ if (is_file($outFile)) {
 
 $hasSections = count($sections) > 0;
 $intro = $hasSections
-    ? 'Kirby Positions uses the following third-party dependencies:'
-    : 'Kirby Positions does not use any generated third-party dependency notices.';
+    ? 'Kirby Field Positions uses the following third-party dependencies:'
+    : 'Kirby Field Positions does not use any generated third-party dependency notices.';
 
 $header = <<<MD
 # Third-party notices

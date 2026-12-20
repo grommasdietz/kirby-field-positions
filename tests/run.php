@@ -21,7 +21,7 @@ use GrommasDietz\Positions\Tests\Support\TestEnvironment;
 try {
     $kirby = TestEnvironment::boot();
 
-    if ($kirby->plugin('grommasdietz/positions') === null) {
+    if ($kirby->plugin('grommasdietz/field-positions') === null) {
         throw new RuntimeException('Plugin registration failed.');
     }
 

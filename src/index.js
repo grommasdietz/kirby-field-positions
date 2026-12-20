@@ -24,7 +24,7 @@ import "./index.css";
  * they like into any group of a document, also into one that was picked.
  *
  * A dialog edits a row, as it belongs to the open document. The page
- * behind a row opens in a drawer, see kirby-open.
+ * behind a row opens in a drawer, see kirby-blueprint-open.
  */
 (() => {
 	const isEmpty = (value) =>
@@ -87,7 +87,7 @@ import "./index.css";
 		"page.sort"
 	];
 
-	window.panel.plugin("grommasdietz/positions", {
+	window.panel.plugin("grommasdietz/field-positions", {
 		components: {
 			"k-positions-field": {
 				extends: "k-structure-field",
@@ -137,7 +137,7 @@ import "./index.css";
 								click: () => this.add(null, { group: true }),
 								disabled: !this.more,
 								icon: "layers",
-								text: this.$t("grommasdietz.positions.group.add")
+								text: this.$t("grommasdietz.field-positions.group.add")
 							},
 							"-",
 							{
@@ -269,16 +269,16 @@ import "./index.css";
 
 						if (this.taxes.length === 0) {
 							return [
-								row("total", this.$t("grommasdietz.positions.total"), net)
+								row("total", this.$t("grommasdietz.field-positions.total"), net)
 							];
 						}
 
 						return [
-							row("net", this.$t("grommasdietz.positions.net"), net),
+							row("net", this.$t("grommasdietz.field-positions.net"), net),
 							...this.taxes.map(({ amount, rate }) =>
 								row(
 									`vat-${rate}`,
-									this.$t("grommasdietz.positions.vat", {
+									this.$t("grommasdietz.field-positions.vat", {
 										rate: this.text("vat", rate)
 									}),
 									amount,
@@ -287,7 +287,7 @@ import "./index.css";
 							),
 							row(
 								"gross",
-								this.$t("grommasdietz.positions.gross"),
+								this.$t("grommasdietz.field-positions.gross"),
 								this.taxes.reduce((sum, { amount }) => round(sum + amount), net)
 							)
 						];
@@ -449,7 +449,7 @@ import "./index.css";
 									inherited: isEmpty(line[name]),
 									text:
 										this.text(name, this.valueOf(line, name)) ??
-										(group ? this.$t("grommasdietz.positions.group") : null)
+										(group ? this.$t("grommasdietz.field-positions.group") : null)
 								};
 							}
 						}
@@ -758,7 +758,7 @@ import "./index.css";
 						return (
 							this.text(name, value) ??
 							(group
-								? this.$t("grommasdietz.positions.group")
+								? this.$t("grommasdietz.field-positions.group")
 								: this.fields[name].placeholder)
 						);
 					},
@@ -779,10 +779,10 @@ import "./index.css";
 							props: {
 								text:
 									block.length > 1
-										? this.$th("grommasdietz.positions.remove.group", {
+										? this.$th("grommasdietz.field-positions.remove.group", {
 												name:
 													this.valueOf(block[0], this.titleColumn) ??
-													this.$t("grommasdietz.positions.group")
+													this.$t("grommasdietz.field-positions.group")
 											})
 										: this.$t("field.structure.delete.confirm")
 							},

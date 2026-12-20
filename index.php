@@ -33,7 +33,7 @@ if (!class_exists(\GrommasDietz\Positions\Field\PartsField::class)) {
 }
 
 App::plugin(
-    name: 'grommasdietz/positions',
+    name: 'grommasdietz/field-positions',
     extends: [
         'fields' => [
             'parts'     => PartsField::class,

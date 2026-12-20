@@ -237,7 +237,7 @@ final class TestEnvironment
         $app->impersonate('kirby');
 
         $app->users()->create([
-            'email' => 'admin@kirby-positions.test',
+            'email' => 'admin@kirby-field-positions.test',
             'name' => 'Test Admin',
             'role' => 'admin',
             'password' => 'playwright',
