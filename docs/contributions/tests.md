@@ -36,7 +36,7 @@ composer test:checks
 composer test -- --filter ExampleTest
 ```
 
-`composer test:checks` runs `tests/positions.php`, the checks of the plugin from its time in the office site. They boot Kirby with the root dependencies, the checkout, the plugins in `site/plugins` and the test plugins in `tests/Fixtures/plugins`.
+`composer test:checks` runs `tests/positions.php`, which checks picked rows, their values, groups, amounts, rates, changed and deleted pages, fixed rows, the VAT, the parts of a group, the API and permissions on a temporary site. It boots Kirby with the root dependencies, the checkout, the plugins in `site/plugins` and the test plugins in `tests/Fixtures/plugins`.
 
 Root tests load only `vendor/autoload.php`. They do not fall back to `playground/vendor`. Use `tests/TestCase.php` and `tests/Support/TestEnvironment.php` to boot Kirby against deterministic playground roots.
 

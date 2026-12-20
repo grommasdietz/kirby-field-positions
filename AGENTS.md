@@ -1,20 +1,18 @@
 # Agent guide
 
-Office plugin of Grommas Dietz, in a repository of its own since 2026-12-20. It keeps the shared workflow below and adds its own rules above it.
+Repository guide for the Kirby Field Positions plugin (`grommasdietz/field-positions`).
 
-## Plugin rules
+## Field Positions rules
 
-- Plugin entry: `index.php` registers `App::plugin('grommasdietz/positions', ...)`. PHP classes live in `lib/` under `GrommasDietz\Positions\`. Panel source in `src/` builds with kirbyup into `index.js` and `index.css`.
-- Keep the handle `grommasdietz/positions`, its options `grommasdietz.positions.*` and the names of blueprints, fields and stored values stable. Sites already configure and store them.
-- `tests/positions.php` holds the checks of the plugin from its time in the office site. It boots Kirby with the root Composer dependencies, the checkout, the plugins in `site/plugins` and the test plugins in `tests/Fixtures/plugins`. Move checks into PHPUnit tests when you change them.
-- The plugins this one needs (`kirby-open`, `kirby-picker`) are private and not on Packagist. They are development dependencies with their repositories in `composer.json`, and the README asks sites to require them. Move them to `require` once they are on Packagist. CI needs the `GH_COMPOSER_TOKEN` secret to install them.
-- **One distribution policy.** Dependency-free plugins may use GitHub tag archives. Plugins with unbundled runtime dependencies are Composer-only. Do not upload redundant source or vendor-inclusive ZIP assets.
-- **Synchronized versions.** The Git tag, `composer.json` and the private tooling-only `package.json` contain the same version. Semantic Release updates them together. Releases stay off in `ci.yml` until the plugin is published. Use `pnpm run build:check` to detect stale Panel assets.
-- Playground: `playground/` is a disposable Kirby site for the browser tests and for trying the plugin. Keep fixtures under `playground/site/**` minimal.
-- Root PHP tests stay self-contained through root Composer dev dependencies. Use the playground install only for application and browser tests.
-- Add new plugin folders and fixtures to `psalm.xml.dist` when they contain PHP that Psalm should inspect.
-- Commitlint enforces the commit format. The editor does not prefill commit messages.
-- Before sharing or releasing an archive, run `pnpm run docs:verify` and `pnpm run test:archive`. State any intentionally skipped suite in the PR description.
+- **Keep it ready-to-install.** Composer and GitHub tag-archive installs must work without running `composer` or `npm`.
+- Plugin entry: `index.php` registers `App::plugin('grommasdietz/field-positions', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\Positions\\`).
+- Panel source lives under `src` and builds with `kirbyup` into `index.js` and `index.css`.
+- Keep the handle `grommasdietz/field-positions`, its options and translations `grommasdietz.field-positions.*` and the names of blueprints, fields and stored values stable. Sites configure and store them.
+- `tests/positions.php` checks the plugin on a temporary site as `composer test:checks`. It boots Kirby with the root dependencies, the checkout, the plugins in `site/plugins` and the test plugins in `tests/Fixtures/plugins`. Move checks into PHPUnit tests when you change them.
+- `kirby-blueprint-open` is required. Until it is on Packagist, `composer.json` also lists its repository.
+- `playground` is the self-contained Kirby site for integration and browser tests.
+- Focused commands: `pnpm lint`, `pnpm run test:browser`, `composer test`, `composer test:checks` and `composer psalm`.
+- Release process: [docs/maintenance/workflow.md](docs/maintenance/workflow.md). Contributor workflow: [CONTRIBUTING.md](CONTRIBUTING.md). Security policy: [SECURITY.md](SECURITY.md).
 
 <!-- shared:kirby-plugin-workflow — identical in every Grommas Dietz Kirby plugin repository. Change it in kirby-plugin first, then copy it unchanged. -->
 
