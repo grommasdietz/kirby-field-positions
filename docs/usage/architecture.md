@@ -5,6 +5,7 @@
 - `Field\PositionsField` extends Kirby's `StructureField`. Its API returns the rows for picked pages at `fields/{name}/lines` and the values of pages at `fields/{name}/sources`, only for pages that the user may list
 - `Field\PartsField` extends `PositionsField`. Its `sources` also have the pages that are always part of it and the lines of groups
 - `Dialog\PagePickerDialogController` extends Kirby's page picker dialog for `parts`. It leaves out the page of the field and the pages below it, so a group cannot become a part of itself
+- With `status` and [kirby-pagepicker-status](https://github.com/grommasdietz/kirby-pagepicker-status#readme), both fields use the dialog of that plugin instead, which takes the same page to leave out. `PositionsField::pickerDialog()` chooses the dialog
 - `Field\PriceField` extends Kirby's `NumberField` and adds the rates to its props
 - `Field\VatField` extends Kirby's `SelectField` and takes its options and placeholder from the rates. It accepts a stored rate that the query no longer returns
 - `Line` is a page with the values it has as a line. `Positions`, `Parts`, `Rates` and `Vat` read the fields for templates, hooks and other fields

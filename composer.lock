@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b7cf055a854a1c530fd7c0a20bed43b",
+    "content-hash": "010a733f1ce68b08d54464e77f9b162c",
     "packages": [
         {
             "name": "getkirby/composer-installer",
@@ -2210,6 +2210,71 @@
             ],
             "time": "2026-12-17T11:49:50+00:00",
             "published-time": "2026-12-17T11:53:49+00:00"
+        },
+        {
+            "name": "grommasdietz/kirby-pagepicker-status",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/grommasdietz/kirby-pagepicker-status.git",
+                "reference": "338e74949065a79e44c02f5365cfd044c5d44e86"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/grommasdietz/kirby-pagepicker-status/zipball/338e74949065a79e44c02f5365cfd044c5d44e86",
+                "reference": "338e74949065a79e44c02f5365cfd044c5d44e86",
+                "shasum": ""
+            },
+            "require": {
+                "getkirby/composer-installer": "^1.2",
+                "php": "^8.3"
+            },
+            "conflict": {
+                "getkirby/cms": "<6.0.1 || >=7.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.93",
+                "getkirby/cms": "^6.0.1",
+                "phpunit/phpunit": "^12.5",
+                "vimeo/psalm": "^7.13.2"
+            },
+            "type": "kirby-plugin",
+            "extra": {
+                "kirby": {
+                    "compatible": "^6.0.1"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "GrommasDietz\\PagePickerStatus\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Grommas Dietz",
+                    "email": "info@grommas-dietz.com",
+                    "homepage": "https://grommas-dietz.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Adds a status option to the pagepicker field, which then offers pages of one status on every level",
+            "keywords": [
+                "kirby",
+                "kirby-cms",
+                "kirby-plugin",
+                "kirby6"
+            ],
+            "support": {
+                "docs": "https://github.com/grommasdietz/kirby-pagepicker-status/blob/main/README.md",
+                "issues": "https://github.com/grommasdietz/kirby-pagepicker-status/issues",
+                "source": "https://github.com/grommasdietz/kirby-pagepicker-status"
+            },
+            "time": "2026-12-21T09:40:22+00:00",
+            "published-time": "2026-12-21T09:40:28+00:00"
         },
         {
             "name": "kelunik/certificate",

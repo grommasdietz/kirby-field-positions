@@ -3,6 +3,8 @@
 namespace GrommasDietz\Positions\Field;
 
 use GrommasDietz\Open\Field\OpensModels;
+use GrommasDietz\PagePickerStatus\Dialog\PagePickerDialogController as StatusPagePickerDialogController;
+use GrommasDietz\Positions\Dialog\PagePickerDialogController as ExceptPagePickerDialogController;
 use GrommasDietz\Positions\Line;
 use GrommasDietz\Positions\Rates;
 use GrommasDietz\Positions\Vat;
@@ -62,6 +64,14 @@ class PositionsField extends StructureField
      */
     #[Prop(export: false)]
     protected bool $subpages = true;
+
+    /**
+     * Only offers pages of this status in the picker, on every
+     * level, as the option of kirby-pagepicker-status. Without
+     * that plugin, it has no effect.
+     */
+    #[Prop(export: false)]
+    protected string|null $status = null;
 
     /**
      * Query for the prices by unit of positions without one
@@ -124,12 +134,7 @@ class PositionsField extends StructureField
     public function dialogs(): array
     {
         return [
-            'picker' => fn () => new PagePickerDialogController(
-                model:    $this->model(),
-                info:     $this->info,
-                query:    $this->query,
-                subpages: $this->subpages,
-            ),
+            'picker' => fn (): PagePickerDialogController => $this->pickerDialog(),
         ];
     }
 
@@ -305,6 +310,31 @@ class PositionsField extends StructureField
             $lines,
             static fn (Line $line): bool => $line->page?->isListable() === true
         ));
+    }
+
+    /**
+     * Kirby's page picker or, for a `status`, the one of
+     * kirby-pagepicker-status. `except` leaves out a page
+     * with all pages below it.
+     */
+    protected function pickerDialog(Page|null $except = null): PagePickerDialogController
+    {
+        $args = [
+            'model'    => $this->model(),
+            'info'     => $this->info,
+            'query'    => $this->query,
+            'subpages' => $this->subpages,
+        ];
+
+        if ($this->status !== null && class_exists(StatusPagePickerDialogController::class) === true) {
+            return new StatusPagePickerDialogController(...[...$args, 'status' => $this->status, 'except' => $except]);
+        }
+
+        if ($except !== null) {
+            return new ExceptPagePickerDialogController(...[...$args, 'except' => $except]);
+        }
+
+        return new PagePickerDialogController(...$args);
     }
 
     /**

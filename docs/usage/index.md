@@ -74,6 +74,7 @@ The field takes the options of Kirby's `structure` field, and these:
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | `query`          | The pages to pick from, as in Kirby's `pages` field. Filter them there, e.g. with `.listed`                              |                 |
 | `subpages`       | Whether the dialog opens the subpages of a page, as in Kirby's `pages` field                                             | `true`          |
+| `status`         | `listed` or `unlisted`, to only offer pages of that [status](#status) on every level                                     |                 |
 | `lines`          | Query on the picked page for the pages or [lines](#in-php) that become rows                                              | The picked page |
 | `source`         | Name of the field that stores where a row comes from. Define it as `hidden`                                              | `source`        |
 | `rates`          | Query for the [rates](#rates), prices by unit for rows without one                                                       |                 |
@@ -83,6 +84,19 @@ The field takes the options of Kirby's `structure` field, and these:
 | `info`           | Info text for the pages in the dialog                                                                                    |                 |
 | `currency`       | Currency of prices and amounts, an ISO 4217 code or a template                                                           | `EUR`           |
 | `open`, `drawer` | Where the page of a row opens, as in [kirby-blueprint-open](https://github.com/grommasdietz/kirby-blueprint-open#readme) | `view`          |
+
+### Status
+
+`.listed` in the query only filters the first level. To offer pages of one status on every level, install [Kirby Pagepicker Status](https://github.com/grommasdietz/kirby-pagepicker-status#readme) and set `status`, as for its `pagepicker`:
+
+```yaml
+positions:
+  type: positions
+  query: site.find("products")
+  status: listed
+```
+
+Editors then browse the listed products and the listed pages below them, and the search goes through all of these levels. A listed page below an unlisted one is not offered. Without the plugin, `status` has no effect.
 
 ### Editing in the table
 
@@ -241,7 +255,7 @@ It takes the options of `positions`, and these:
 | `create` | Blueprint or list of blueprints for new subpages                            |
 
 - With `create`, the button “Add” creates a subpage in Kirby's dialog and opens it
-- Editors pick further pages from `query`. The dialog leaves out the page of the field itself and the pages below it
+- Editors pick further pages from `query`. The dialog leaves out the page of the field itself and the pages below it, also with `status`
 - The menu of a row has “Open” for its page, not “Edit”, and removes the row. Removing a picked page only takes it out of the group. A page of `pages` is deleted, after a question and only with the permission to do so
 - An empty cell shows the value of the page as its placeholder. A value in an `inline` column replaces it in this group only
 - A page whose `lines` are not just itself is a group inside the group. Its lines are locked rows below it, as they belong to that group

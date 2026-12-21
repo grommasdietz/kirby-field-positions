@@ -37,7 +37,11 @@
         "phpunit/phpunit": "^12.5",
         "vimeo/psalm": "^7.13.2",
         "friendsofphp/php-cs-fixer": "^3.93",
-        "getkirby/cms": "^6.0.1"
+        "getkirby/cms": "^6.0.1",
+        "grommasdietz/kirby-pagepicker-status": "^1.0"
+    },
+    "suggest": {
+        "grommasdietz/kirby-pagepicker-status": "Offers only pages of one status in the picker, with the option status"
     },
     "config": {
         "optimize-autoloader": true,

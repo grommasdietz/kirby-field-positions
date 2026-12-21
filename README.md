@@ -7,6 +7,7 @@ Fields for tables of prices, quantities and amounts in the [Kirby CMS](https://g
 - Kirby 6.0.1 or later in the Kirby 6 series
 - PHP 8.3+
 - [Kirby Blueprint Open](https://github.com/grommasdietz/kirby-blueprint-open), which Composer installs with it
+- [Kirby Pagepicker Status](https://github.com/grommasdietz/kirby-pagepicker-status) for `status`
 
 ## Installation
 
