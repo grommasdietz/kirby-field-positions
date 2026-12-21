@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c3db685538331a1cd5b8ba8e945b81c9",
+    "content-hash": "e75930c803d1fa054c7570489f9e95b1",
     "packages": [
         {
             "name": "getkirby/composer-installer",
