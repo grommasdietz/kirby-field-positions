@@ -3,6 +3,12 @@
 > [!NOTE]
 > This file is maintained automatically by semantic-release.
 
+## [1.1.0](https://github.com/grommasdietz/kirby-field-positions/compare/v1.0.0...v1.1.0) (2026-12-21)
+
+### Features
+
+* add status to offer pages of one status on every level ([05adf92](https://github.com/grommasdietz/kirby-field-positions/commit/05adf92ae43e14cfeca636de39c73842c5533dd3))
+
 ## 1.0.0 (2026-12-20)
 
 ### Features
