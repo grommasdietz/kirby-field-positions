@@ -29,7 +29,7 @@ labels: bug
 
 ## Setup details
 
-**Kirby Field Positions version**
+**Kirby Positions Field version**
 
 <!-- Plugin version or commit hash. -->
 

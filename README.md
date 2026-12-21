@@ -1,4 +1,4 @@
-# Kirby Field Positions
+# Kirby Positions Field
 
 Fields for tables of prices, quantities and amounts in the [Kirby CMS](https://getkirby.com) Panel. `positions` and `parts` pick their rows from pages, such as the products of a catalogue, `price` and `vat` hold a single value.
 

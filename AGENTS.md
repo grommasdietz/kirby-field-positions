@@ -1,8 +1,8 @@
 # Agent guide
 
-Repository guide for the Kirby Field Positions plugin (`grommasdietz/field-positions`).
+Repository guide for the Kirby Positions Field plugin (`grommasdietz/field-positions`).
 
-## Field Positions rules
+## Positions Field rules
 
 - **Keep it ready-to-install.** Composer and GitHub tag-archive installs must work without running `composer` or `npm`.
 - Plugin entry: `index.php` registers `App::plugin('grommasdietz/field-positions', ...)`. PHP code lives under `lib` (namespace `GrommasDietz\\Positions\\`).

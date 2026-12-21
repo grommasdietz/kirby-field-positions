@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kirby Field Positions uses the following third-party dependencies:
+Kirby Positions Field uses the following third-party dependencies:
 
 ---
 
