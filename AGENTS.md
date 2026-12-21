@@ -9,7 +9,7 @@ Repository guide for the Kirby Positions Field plugin (`grommasdietz/field-posit
 - Panel source lives under `src` and builds with `kirbyup` into `index.js` and `index.css`.
 - Keep the handle `grommasdietz/field-positions`, its options and translations `grommasdietz.field-positions.*` and the names of blueprints, fields and stored values stable. Sites configure and store them.
 - `tests/positions.php` checks the plugin on a temporary site as `composer test:checks`. It boots Kirby with the root dependencies, the checkout, the plugins in `site/plugins` and the test plugins in `tests/Fixtures/plugins`. Move checks into PHPUnit tests when you change them.
-- `kirby-blueprint-open` is required and installed from Packagist.
+- `kirby-option-open` is required and installed from Packagist.
 - `kirby-pagepicker-status` is suggested for `status` and a development dependency for the tests, installed from Packagist.
 - `playground` is the self-contained Kirby site for integration and browser tests.
 - Focused commands: `pnpm lint`, `pnpm run test:browser`, `composer test`, `composer test:checks` and `composer psalm`.

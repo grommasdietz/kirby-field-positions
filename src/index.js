@@ -24,7 +24,7 @@ import "./index.css";
  * they like into any group of a document, also into one that was picked.
  *
  * A dialog edits a row, as it belongs to the open document. The page
- * behind a row opens in a drawer, see kirby-blueprint-open.
+ * behind a row opens in a drawer, see kirby-option-open.
  */
 (() => {
 	const isEmpty = (value) =>

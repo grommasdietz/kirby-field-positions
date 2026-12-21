@@ -6,7 +6,7 @@ Fields for tables of prices, quantities and amounts in the [Kirby CMS](https://g
 
 - Kirby 6.0.1 or later in the Kirby 6 series
 - PHP 8.3+
-- [Kirby Blueprint Open](https://github.com/grommasdietz/kirby-blueprint-open), which Composer installs with it
+- [Kirby Open Option](https://github.com/grommasdietz/kirby-option-open), which Composer installs with it
 - [Kirby Pagepicker Status](https://github.com/grommasdietz/kirby-pagepicker-status) for `status`
 
 ## Installation
@@ -16,7 +16,7 @@ composer require grommasdietz/kirby-field-positions
 ```
 
 > [!TIP]
-> For a manual install, download the **Source code (zip)** archive of a GitHub release and copy it to `site/plugins/kirby-field-positions`. Install [kirby-blueprint-open](https://github.com/grommasdietz/kirby-blueprint-open) the same way.
+> For a manual install, download the **Source code (zip)** archive of a GitHub release and copy it to `site/plugins/kirby-field-positions`. Install [kirby-option-open](https://github.com/grommasdietz/kirby-option-open) the same way.
 
 ## Quickstart
 

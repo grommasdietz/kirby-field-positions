@@ -70,20 +70,20 @@ positions:
 
 The field takes the options of Kirby's `structure` field, and these:
 
-| Option           | Value                                                                                                                    | Default         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `query`          | The pages to pick from, as in Kirby's `pages` field. Filter them there, e.g. with `.listed`                              |                 |
-| `subpages`       | Whether the dialog opens the subpages of a page, as in Kirby's `pages` field                                             | `true`          |
-| `status`         | `listed` or `unlisted`, to only offer pages of that [status](#status) on every level                                     |                 |
-| `lines`          | Query on the picked page for the pages or [lines](#in-php) that become rows                                              | The picked page |
-| `source`         | Name of the field that stores where a row comes from. Define it as `hidden`                                              | `source`        |
-| `rates`          | Query for the [rates](#rates), prices by unit for rows without one                                                       |                 |
-| `vat`            | Query for the rates of the [VAT](#vat)                                                                                   |                 |
-| `vatField`       | Name of a `toggle` field in the same form. There is only VAT while it is on                                              |                 |
-| `fixed`          | Query that returns `true` once the rows no longer [follow](#values) their pages                                          |                 |
-| `info`           | Info text for the pages in the dialog                                                                                    |                 |
-| `currency`       | Currency of prices and amounts, an ISO 4217 code or a template                                                           | `EUR`           |
-| `open`, `drawer` | Where the page of a row opens, as in [kirby-blueprint-open](https://github.com/grommasdietz/kirby-blueprint-open#readme) | `view`          |
+| Option           | Value                                                                                                              | Default         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | --------------- |
+| `query`          | The pages to pick from, as in Kirby's `pages` field. Filter them there, e.g. with `.listed`                        |                 |
+| `subpages`       | Whether the dialog opens the subpages of a page, as in Kirby's `pages` field                                       | `true`          |
+| `status`         | `listed` or `unlisted`, to only offer pages of that [status](#status) on every level                               |                 |
+| `lines`          | Query on the picked page for the pages or [lines](#in-php) that become rows                                        | The picked page |
+| `source`         | Name of the field that stores where a row comes from. Define it as `hidden`                                        | `source`        |
+| `rates`          | Query for the [rates](#rates), prices by unit for rows without one                                                 |                 |
+| `vat`            | Query for the rates of the [VAT](#vat)                                                                             |                 |
+| `vatField`       | Name of a `toggle` field in the same form. There is only VAT while it is on                                        |                 |
+| `fixed`          | Query that returns `true` once the rows no longer [follow](#values) their pages                                    |                 |
+| `info`           | Info text for the pages in the dialog                                                                              |                 |
+| `currency`       | Currency of prices and amounts, an ISO 4217 code or a template                                                     | `EUR`           |
+| `open`, `drawer` | Where the page of a row opens, as in [kirby-option-open](https://github.com/grommasdietz/kirby-option-open#readme) | `view`          |
 
 ### Status
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "41c069f6eb84a5386b397d5dece3fed0",
+    "content-hash": "3a8c9b2cc02b572a38c4e9ec6588a9de",
     "packages": [
         {
             "name": "christian-riesen/base32",
@@ -539,17 +539,17 @@
             "published-time": "2020-12-28T15:05:43+00:00"
         },
         {
-            "name": "grommasdietz/kirby-blueprint-open",
-            "version": "1.0.0",
+            "name": "grommasdietz/kirby-option-open",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/grommasdietz/kirby-blueprint-open.git",
-                "reference": "5f376c3ad9c5ed8adb3df27d862156d58918d735"
+                "url": "https://github.com/grommasdietz/kirby-option-open.git",
+                "reference": "204c46b7dadb28eda6c1af7f50017bc42f40c8e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/grommasdietz/kirby-blueprint-open/zipball/5f376c3ad9c5ed8adb3df27d862156d58918d735",
-                "reference": "5f376c3ad9c5ed8adb3df27d862156d58918d735",
+                "url": "https://api.github.com/repos/grommasdietz/kirby-option-open/zipball/204c46b7dadb28eda6c1af7f50017bc42f40c8e4",
+                "reference": "204c46b7dadb28eda6c1af7f50017bc42f40c8e4",
                 "shasum": ""
             },
             "require": {
@@ -557,12 +557,13 @@
                 "php": "^8.3"
             },
             "conflict": {
-                "getkirby/cms": "<6.0.1 || >=7.0"
+                "getkirby/cms": "<6.0.1 || >=7.0",
+                "grommasdietz/kirby-blueprint-open": "*"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.93",
                 "getkirby/cms": "^6.0.1",
-                "grommasdietz/kirby-batch-actions": "dev-main",
+                "grommasdietz/kirby-batch-actions": "^1.0",
                 "phpunit/phpunit": "^12.5",
                 "vimeo/psalm": "^7.13.2"
             },
@@ -602,12 +603,12 @@
                 "kirby6"
             ],
             "support": {
-                "docs": "https://github.com/grommasdietz/kirby-blueprint-open/blob/main/README.md",
-                "issues": "https://github.com/grommasdietz/kirby-blueprint-open/issues",
-                "source": "https://github.com/grommasdietz/kirby-blueprint-open"
+                "docs": "https://github.com/grommasdietz/kirby-option-open/blob/main/README.md",
+                "issues": "https://github.com/grommasdietz/kirby-option-open/issues",
+                "source": "https://github.com/grommasdietz/kirby-option-open"
             },
-            "time": "2026-12-20T22:39:02+00:00",
-            "published-time": "2026-12-20T23:22:47+00:00"
+            "time": "2026-12-21T13:01:58+00:00",
+            "published-time": "2026-12-21T13:17:01+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
