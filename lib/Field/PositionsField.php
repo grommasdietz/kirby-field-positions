@@ -60,7 +60,7 @@ class PositionsField extends StructureField
 
     /**
      * Whether the picker can open the subpages of a page, as in
-     * Kirby's `pages` field
+     * Kirby's `pagepicker` field
      */
     #[Prop(export: false)]
     protected bool $subpages = true;

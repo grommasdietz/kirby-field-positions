@@ -72,8 +72,8 @@ The field takes the options of Kirby's `structure` field, and these:
 
 | Option           | Value                                                                                                              | Default         |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `query`          | The pages to pick from, as in Kirby's `pages` field. Filter them there, e.g. with `.listed`                        |                 |
-| `subpages`       | Whether the dialog opens the subpages of a page, as in Kirby's `pages` field                                       | `true`          |
+| `query`          | The pages to pick from, as in Kirby's `pagepicker` field. Filter them there, e.g. with `.listed`                   |                 |
+| `subpages`       | Whether the dialog opens the subpages of a page, as in Kirby's `pagepicker` field                                  | `true`          |
 | `status`         | `listed` or `unlisted`, to only offer pages of that [status](#status) on every level                               |                 |
 | `lines`          | Query on the picked page for the pages or [lines](#in-php) that become rows                                        | The picked page |
 | `source`         | Name of the field that stores where a row comes from. Define it as `hidden`                                        | `source`        |
